@@ -1,0 +1,114 @@
+[gd_scene load_steps=15 format=3 uid="uid://fyrh7ghpaalv"]
+
+[ext_resource type="Script" uid="uid://hhip0smb0py0" path="res://scripts/enemy.gd" id="1_i5jpn"]
+[ext_resource type="Texture2D" uid="uid://krkxksva2hbg" path="res://assets/sprites/boss/Werebear-Walk.png" id="2_68b1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8in0"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5jpn"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w64qe"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro7ma"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65wu2"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ru3q7"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv5yo"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vxfr"]
+atlas = ExtResource("2_68b1p")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ile5s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8in0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5jpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w64qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro7ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65wu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ru3q7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv5yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vxfr")
+}],
+"loop": true,
+"name": &"walk_boss",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1x4g4"]
+radius = 9.0
+height = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c4w8v"]
+radius = 11.045361
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_i5jpn")
+base_speed = 60
+base_hp = 100000
+base_damage = 28
+variante_actual = "boss"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ile5s")
+animation = &"walk_boss"
+frame = 1
+frame_progress = 0.71710885
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 0)
+shape = SubResource("CapsuleShape2D_1x4g4")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+visible = false
+shape = SubResource("CircleShape2D_5uy6h")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+visible = false
+position = Vector2(4, 0)
+shape = SubResource("CircleShape2D_c4w8v")

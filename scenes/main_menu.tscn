@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b7kind811aak4"]
 
-[ext_resource type="Script" uid="uid://dx40hnxssm234" path="res://scenes/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://dx40hnxssm234" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://dhop5y8wt4a0k" path="res://assets/fonts/m3x6.ttf" id="2_bqqt6"]
 
 [node name="MainMenu" type="Control"]

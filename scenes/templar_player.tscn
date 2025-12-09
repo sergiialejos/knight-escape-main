@@ -157,9 +157,8 @@ height = 18.0
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_yxeu6")
-speed = 130.0
 magic_slash_scene = ExtResource("2_yxeu6")
-max_hp = 120
+max_hp = 130
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(1, 0)

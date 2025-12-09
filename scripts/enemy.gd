@@ -2,32 +2,46 @@ extends CharacterBody2D
 
 var gem_scene = preload("res://scenes/experiencegem.tscn")
 
-var speed = 70
-var hp = 30  
+@export var base_speed := 70
+@export var base_hp := 26
+@export var base_damage := 5
+
+
+@export var variante_actual := ""  
+
+var speed: float
+var hp: int
+var damage: int
+
 var player = null
-
-
-var damage = 6         
 var attack_cooldown = 0.0 
 
-@onready var anim = $AnimatedSprite2D 
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox = $Hitbox 
 
-
 var variantes = ["orc", "ske", "sli"]
-var variante_actual = "" 
+
 
 func _ready():
+	
+	hp = base_hp
+	speed = base_speed
+	damage = base_damage
+
+	# Elegir variante
 	if variante_actual == "":
 		variante_actual = variantes.pick_random()
 	
-	anim.play("walk_" + variante_actual)
-	
-	if variante_actual == "orc":
-		hp = 50 
-		speed = 80 
+	var anim_name = "walk_" + variante_actual
+	_play_anim(anim_name)
 
-func _physics_process(delta):
+	# Bonus opcional para orco normal
+	if variante_actual == "orc":
+		hp = int(hp * 1.5)
+		speed = speed + 10
+
+
+func _physics_process(_delta):
 	if player == null:
 		player = get_tree().get_first_node_in_group("player")
 	
@@ -35,7 +49,6 @@ func _physics_process(delta):
 		var direction = global_position.direction_to(player.global_position)
 		var dist = global_position.distance_to(player.global_position)
 		
-
 		if dist > 10.0:
 			velocity = direction * speed
 		else:
@@ -43,14 +56,18 @@ func _physics_process(delta):
 			
 		move_and_slide()
 		animate_enemy()
-		
-		check_damage(delta)
+		check_damage(_delta)
+
+
+func _play_anim(anim_name: String) -> void:
+	if anim.sprite_frames and anim.sprite_frames.has_animation(anim_name):
+		anim.play(anim_name)
+
 
 func check_damage(delta):
 	if attack_cooldown > 0:
 		attack_cooldown -= delta
 		return
-
 
 	var cuerpos = hitbox.get_overlapping_bodies()
 	
@@ -61,17 +78,16 @@ func check_damage(delta):
 				attack_cooldown = 0.5
 				break 
 
+
 func animate_enemy():
-	anim.play("walk_" + variante_actual)
+	var anim_name = "walk_" + variante_actual
+	_play_anim(anim_name)
 	
 	if player:
 		var distancia_x = player.global_position.x - global_position.x
-		
 		if abs(distancia_x) > 10.0:
-			if distancia_x < 0:
-				anim.flip_h = true
-			else:
-				anim.flip_h = false
+			anim.flip_h = distancia_x < 0
+
 
 func take_damage(amount):
 	hp -= amount
@@ -81,6 +97,7 @@ func take_damage(amount):
 	
 	if hp <= 0:
 		die()
+
 
 func die():
 	if gem_scene:

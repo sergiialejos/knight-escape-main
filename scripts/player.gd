@@ -81,18 +81,23 @@ func take_damage(amount):
 
 	if hp <= 0:
 		die()
+		
 
 func die():
-	is_dead = true          
-	velocity = Vector2.ZERO   
+	if is_dead:
+		return
+	
+	is_dead = true
+	velocity = Vector2.ZERO
 	
 	print("Iniciando animación de muerte...")
-	anim.play("death")       
+	anim.play("death")
 	
 	await anim.animation_finished
 	
 	print("GAME OVER")
-	get_tree().paused = true
+	get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+
 
 func gain_experience(amount):
 	if is_dead: return

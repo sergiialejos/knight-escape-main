@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://dgcafbcvineo4"]
+
+[ext_resource type="Script" uid="uid://bwmf2vxrjfibu" path="res://scripts/MagicSlash.gd" id="1_njbyl"]
+[ext_resource type="Texture2D" uid="uid://ccyu51ntm2774" path="res://assets/sprites/templar_knight/Knight Templar-Attack03_Effect.png" id="2_pghh0"]
+[ext_resource type="AudioStream" uid="uid://bylkyfihohmy7" path="res://assets/sfx/sword-slice-393847.mp3" id="7_i2akb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4yrc"]
+atlas = ExtResource("2_pghh0")
+region = Rect2(137, 0, 137, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h82od"]
+atlas = ExtResource("2_pghh0")
+region = Rect2(274, 0, 137, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvudc"]
+atlas = ExtResource("2_pghh0")
+region = Rect2(411, 0, 137, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njbyl"]
+atlas = ExtResource("2_pghh0")
+region = Rect2(685, 0, 137, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c0nr"]
+atlas = ExtResource("2_pghh0")
+region = Rect2(822, 0, 137, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c4ql0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4yrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h82od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvudc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njbyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c0nr")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkjv0"]
+size = Vector2(47, 24)
+
+[node name="MagicSlash" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_njbyl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_c4ql0")
+autoplay = "default"
+frame = 4
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, -6)
+shape = SubResource("RectangleShape2D_kkjv0")
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_i2akb")
+volume_db = -7.0
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true

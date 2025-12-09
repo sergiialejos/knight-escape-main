@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://643bgu3wlhsb"]
+
+[ext_resource type="Script" uid="uid://bxljg8yrqr7nf" path="res://scripts/experiencegem.gd" id="1_7svlx"]
+[ext_resource type="Texture2D" uid="uid://bxnb30wtigrl5" path="res://assets/sprites/exp.png" id="1_siy56"]
+[ext_resource type="AudioStream" uid="uid://b80udsdjius74" path="res://assets/sfx/notification-sound-soft-and-pleasant-demo-310485.mp3" id="3_8vbyi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7svlx"]
+radius = 2.0
+height = 6.0
+
+[node name="ExperienceGem" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_7svlx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_siy56")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_7svlx")
+
+[node name="PickupSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_8vbyi")
+volume_db = -5.0

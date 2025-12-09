@@ -13,21 +13,16 @@ func _on_body_entered(body):
 	if not body.has_method("gain_experience"):
 		return
 
-	# 1) Dar experiencia
 	body.gain_experience(experience_amount)
 
-	# 2) Desaparecer visualmente
 	if sprite:
 		sprite.visible = false
 
-	# 3) Desactivar la colisión PERO en diferido
 	if collision:
 		collision.set_deferred("disabled", true)
 
-	# 4) Reproducir sonido y esperar a que termine
 	if pickup_sfx and pickup_sfx.stream:
 		pickup_sfx.play()
 		await pickup_sfx.finished
 
-	# 5) Eliminar la gema
 	queue_free()

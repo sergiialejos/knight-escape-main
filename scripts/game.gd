@@ -30,7 +30,6 @@ func _ready():
 
 
 func _process(_delta: float) -> void:
-	# Aquí controlamos CUÁNDO sale el jefe
 	if player and not boss_spawned and player.level >= 5:
 		boss_spawned = true
 		enemy_spawner_timer.stop()
@@ -51,7 +50,6 @@ func _setup_player():
 
 		player = new_player
 	else:
-		# Si entras directo a game.tscn sin pasar por el menú, usas el Player por defecto
 		player = base_player
 
 
@@ -59,7 +57,7 @@ func _on_enemy_spawner_timer_timeout():
 	if not player:
 		return
 	if boss_spawned:
-		return  # si ya salió el jefe, no spawneamos más enemigos normales
+		return  
 
 	var enemy = enemy_scene.instantiate()
 
@@ -78,7 +76,6 @@ func _spawn_boss() -> void:
 	var boss = boss_scene.instantiate()
 	add_child(boss)
 
-	# Aparece muy cerca del jugador, arriba
 	boss.global_position = player.global_position + Vector2(0, -50)
 
 	if boss is Node2D:

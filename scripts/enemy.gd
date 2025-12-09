@@ -28,18 +28,17 @@ func _ready():
 	speed = base_speed
 	damage = base_damage
 
-	# Elegir variante
+	
 	if variante_actual == "":
 		variante_actual = variantes.pick_random()
 	
 	var anim_name = "walk_" + variante_actual
 	_play_anim(anim_name)
 
-	# Bonus opcional para orco normal
+	
 	if variante_actual == "orc":
 		hp = int(hp * 1.5)
 		speed = speed + 10
-
 
 func _physics_process(_delta):
 	if player == null:
@@ -58,11 +57,9 @@ func _physics_process(_delta):
 		animate_enemy()
 		check_damage(_delta)
 
-
 func _play_anim(anim_name: String) -> void:
 	if anim.sprite_frames and anim.sprite_frames.has_animation(anim_name):
 		anim.play(anim_name)
-
 
 func check_damage(delta):
 	if attack_cooldown > 0:
@@ -78,7 +75,6 @@ func check_damage(delta):
 				attack_cooldown = 0.5
 				break 
 
-
 func animate_enemy():
 	var anim_name = "walk_" + variante_actual
 	_play_anim(anim_name)
@@ -87,8 +83,7 @@ func animate_enemy():
 		var distancia_x = player.global_position.x - global_position.x
 		if abs(distancia_x) > 10.0:
 			anim.flip_h = distancia_x < 0
-
-
+			
 func take_damage(amount):
 	hp -= amount
 	modulate = Color(1, 0, 0) 
@@ -97,8 +92,7 @@ func take_damage(amount):
 	
 	if hp <= 0:
 		die()
-
-
+		
 func die():
 	if gem_scene:
 		var gem = gem_scene.instantiate()
